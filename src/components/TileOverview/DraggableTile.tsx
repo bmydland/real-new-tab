@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, type MouseEvent } from "react";
 import { useDrag, useDrop } from "react-dnd";
 import type { TileType } from "~/settings";
 import {
@@ -10,6 +10,7 @@ import {
   TileLink,
 } from "./styles";
 import { isSvgImageDataUrl } from "~/utils/image";
+import { canOpenFileUrls, isFileUrl, openFileUrl } from "~/utils/openFileUrl";
 import { PencilIcon } from "@navikt/aksel-icons";
 
 const TILE_DND_TYPE = "tile";
@@ -95,6 +96,27 @@ export function DraggableTile({
     [drag, drop],
   );
 
+  const opensThroughTabsApi = isFileUrl(tileUrl) && canOpenFileUrls();
+
+  function handleTileClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (isEditMode) {
+      event.preventDefault();
+      return;
+    }
+
+    if (opensThroughTabsApi) {
+      event.preventDefault();
+      openFileUrl(tileUrl, event.ctrlKey || event.metaKey);
+    }
+  }
+
+  function handleTileMiddleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button === 1 && opensThroughTabsApi && !isEditMode) {
+      event.preventDefault();
+      openFileUrl(tileUrl, true);
+    }
+  }
+
   return (
     <TileElement
       ref={connectFrame}
@@ -111,11 +133,8 @@ export function DraggableTile({
         aria-disabled={isEditMode || undefined}
         draggable={false}
         tabIndex={isEditMode ? -1 : undefined}
-        onClick={(event) => {
-          if (isEditMode) {
-            event.preventDefault();
-          }
-        }}
+        onClick={handleTileClick}
+        onAuxClick={handleTileMiddleClick}
       >
         {tileIcon &&
           (tileIconColor && isSvgImageDataUrl(tileIcon) ? (

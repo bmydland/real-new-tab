@@ -5,6 +5,12 @@ All notable changes to realNewTab will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 and this project uses semantic versioning.
 
+## [0.1.15] - 2026-12-21
+
+### Added
+
+- Add support for file locations as tab-links (local served html pages ect)
+
 ## [0.1.14] - 2026-09-26
 
 ### Added
@@ -131,6 +137,7 @@ and this project uses semantic versioning.
 
 - Added automated GitHub release packaging and installation documentation.
 
+[0.1.15]: https://github.com/bmydland/real-new-tab/releases/tag/v0.1.15
 [0.1.14]: https://github.com/bmydland/real-new-tab/releases/tag/v0.1.14
 [0.1.13]: https://github.com/bmydland/real-new-tab/releases/tag/v0.1.13
 [0.1.12]: https://github.com/bmydland/real-new-tab/releases/tag/v0.1.12
